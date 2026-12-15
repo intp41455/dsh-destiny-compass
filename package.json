@@ -1,0 +1,62 @@
+{
+  "name": "dsh-destiny-compass",
+  "version": "0.2.0",
+  "description": "DeepSeek Harness tools for Destiny Compass Lite: natal reports, IMA knowledge search, expert personas, and service status.",
+  "type": "module",
+  "main": "./index.mjs",
+  "exports": {
+    ".": "./index.mjs",
+    "./client": "./client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.mjs",
+    "client.js",
+    "cordis.patch.yml",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node test-routes.mjs && node test-client.cjs && node test-client-dom.cjs && node test-standalone.mjs",
+    "test:live": "node --env-file-if-exists=.env.live test-routes.mjs && node --env-file-if-exists=.env.live test-standalone.mjs",
+    "pack:check": "npm pack --dry-run"
+  },
+  "devDependencies": {
+    "jsdom": "^31.0.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-slots",
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-sidebar-right",
+        "@deepseek-ai/dsh-client-modules"
+      ]
+    },
+    "compatibility": {
+      "dsh": ">=0.2.0",
+      "node": ">=22.0.0"
+    }
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "destiny-compass",
+    "bazi",
+    "ziwei"
+  ],
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "license": "MIT"
+}

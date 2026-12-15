@@ -1,0 +1,6 @@
+- insert:
+    - id: destiny-compass
+      name: dsh-destiny-compass
+      config:
+        baseUrl: http://121.196.108.71
+        timeoutMs: 60000
